@@ -25,13 +25,14 @@ Si algo fallo no es culpa nuestra.
 
     # always loaded
     'data': [
-        # 'security/ir.model.access.csv',
+        'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
     ],
+    'application': True,
+    'installable': True,
+    'auto_install': False,
     # only loaded in demonstration mode
-    'demo': [
-        'demo/demo.xml',
-    ],
+    'demo': [],
 }
 

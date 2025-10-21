@@ -1,60 +1,118 @@
 <odoo>
   <data>
-    <!-- explicit list view definition -->
-<!--
-    <record model="ir.ui.view" id="erciprojects.list">
-      <field name="name">erciprojects list</field>
-      <field name="model">erciprojects.erciprojects</field>
+    <!--=======================================-->
+    <!--VISTA DEPARTAMENTO-->
+    <!--=======================================-->
+    <record id="view_departamento_list" model="ir.ui.view">
+      <field name="name">erciprojects.departamento.list</field>
+      <field name="model">erciprojects.departamento</field>
       <field name="arch" type="xml">
-        <list>
-          <field name="name"/>
-          <field name="value"/>
-          <field name="value2"/>
+        <list string="Departamentos">
+          <field name="nombreDpto"/>
         </list>
       </field>
     </record>
--->
 
-    <!-- actions opening views on models -->
-<!--
-    <record model="ir.actions.act_window" id="erciprojects.action_window">
-      <field name="name">erciprojects window</field>
-      <field name="res_model">erciprojects.erciprojects</field>
-      <field name="view_mode">list,form</field>
-    </record>
--->
-
-    <!-- server action to the one above -->
-<!--
-    <record model="ir.actions.server" id="erciprojects.action_server">
-      <field name="name">erciprojects server</field>
-      <field name="model_id" ref="model_erciprojects_erciprojects"/>
-      <field name="state">code</field>
-      <field name="code">
-        action = {
-          "type": "ir.actions.act_window",
-          "view_mode": "list,form",
-          "res_model": model._name,
-        }
+    <!--FORMULARIO DE ALTA PARA DEPARTAMENTOS-->
+    <record id="view_departamento_form" model="ir.ui.view">
+      <field name="name">erciprojects.departamento.form</field>
+      <field name="model">erciprojects.departamento</field>
+      <field name="arch" type="xml">
+        <form string="Departamento">
+          <sheet>
+            <group>
+              <field name="nombreDpto"/>
+            </group>
+            <notebook>
+              <page string="Empleados">
+                <field name="empleado_ids"/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
       </field>
     </record>
--->
 
-    <!-- Top menu item -->
-<!--
-    <menuitem name="erciprojects" id="erciprojects.menu_root"/>
--->
-    <!-- menu categories -->
-<!--
-    <menuitem name="Menu 1" id="erciprojects.menu_1" parent="erciprojects.menu_root"/>
-    <menuitem name="Menu 2" id="erciprojects.menu_2" parent="erciprojects.menu_root"/>
--->
-    <!-- actions -->
-<!--
-    <menuitem name="List" id="erciprojects.menu_1_list" parent="erciprojects.menu_1"
-              action="erciprojects.action_window"/>
-    <menuitem name="Server to list" id="erciprojects" parent="erciprojects.menu_2"
-              action="erciprojects.action_server"/>
--->
+    <!--=======================================-->
+    <!--VISTA EMPLEADOS-->
+    <!--=======================================-->
+    <record id="view_empleado_list" model="ir.ui.view">
+      <field name="name">erciprojects.empleado.list</field>
+      <field name="model">erciprojects.empleado</field>
+      <field name="arch" type="xml">
+        <list string="Empleados">
+          <!--COLUMNAS-->
+          <field name="dniEmpleado"/>
+          <field name="nombreEmpleado"/>
+          <field name="departamento_id"/>
+        </list>
+      </field>
+    </record>
+
+    <!--FORMULARIO DE ALTA PARA EMPLEADOS-->
+    <record id="view_empleado_form" model="ir.ui.view">
+      <field name="name">erciprojects.empleado.form</field>
+      <field name="model">erciprojects.empleado</field>
+      <field name="arch" type="xml">
+        <form string="Empleado">
+          <sheet>
+            <group>
+              <!--CAMPOS PARA CREAR UN EMPLEADO-->
+              <field name="dniEmpleado"/>
+              <field name="nombreEmpleado"/>
+              <field name="fechaNacimiento"/>
+              <field name="direccion"/>
+              <field name="departamento_id"/>
+            </group>
+            <!--
+            <notebook>
+              <page string="Empleados">
+                <field name="empleado_ids"/>
+              </page>
+            </notebook>
+            -->
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+
+    
+    <!--=======================================-->
+    <!--ACCIONES Y MENÚS-->
+    <!--=======================================-->
+
+    <!--Acciones para las vistas-->
+    <record id="action_departamento" model="ir.actions.act_window">
+      <field name="name">Departamentos</field>
+      <field name="res_model">erciprojects.departamento</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_empleado" model="ir.actions.act_window">
+      <field name="name">Empleados</field>
+      <field name="res_model">erciprojects.empleado</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_proyecto" model="ir.actions.act_window">
+      <field name="name">Proyectos</field>
+      <field name="res_model">erciprojects.proyecto</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <!--Menú principal-->
+    <menuitem id="menu_erciprojects_root" name="Proyectos"/>
+
+    <!--Submenús-->
+    <menuitem id="menu_erciprojects_departamentos" name="Departamentos"
+              parent="menu_erciprojects_root" action="action_departamento"/>
+    
+    <menuitem id="menu_erciprojects_empleados" name="Empleados"
+              parent="menu_erciprojects_root" action="action_empleado"/>
+    
+    <menuitem id="menu_erciprojects_proyectos" name="Proyectos"
+              parent="menu_erciprojects_root" action="action_proyecto"/>
+
   </data>
 </odoo>

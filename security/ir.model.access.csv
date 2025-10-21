@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_erciprojects_erciprojects,erciprojects.erciprojects,model_erciprojects_erciprojects,base.group_user,1,1,1,1
+access_departamento,erciprojects.departamento,model_erciprojects_departamento,base.group_user,1,1,1,1
+access_empleado,erciprojects.empleado,model_erciprojects_empleado,base.group_user,1,1,1,1
