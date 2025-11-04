@@ -1,37 +1,48 @@
 <odoo>
   <data>
     <!--=======================================-->
-    <!--VISTA DEPARTAMENTO-->
+    <!-- VISTA DEPARTAMENTO -->
     <!--=======================================-->
+
+    <!-- LISTA DE DEPARTAMENTOS -->
     <record id="view_departamento_list" model="ir.ui.view">
       <field name="name">erciprojects.departamento.list</field>
       <field name="model">erciprojects.departamento</field>
       <field name="arch" type="xml">
         <list string="Departamentos">
-          <field name="nombreDpto"/>
+          <field name="nombreDpto" />
         </list>
       </field>
     </record>
 
-    <!--FORMULARIO DE ALTA PARA DEPARTAMENTOS-->
+    <!-- FORMULARIO DEPARTAMENTO CON BOTÓN IMPRIMIR -->
     <record id="view_departamento_form" model="ir.ui.view">
       <field name="name">erciprojects.departamento.form</field>
       <field name="model">erciprojects.departamento</field>
       <field name="arch" type="xml">
         <form string="Departamento">
+          <header>
+            <!-- Botón para lanzar el reporte PDF -->
+            <button name="%(action_report_departamento)d"
+              string="Empleados departamento"
+              type="action"
+              class="oe_highlight"
+              icon="fa-print" />
+          </header>
           <sheet>
             <group>
-              <field name="nombreDpto"/>
+              <field name="nombreDpto" />
             </group>
             <notebook>
               <page string="Empleados">
-                <field name="empleado_ids"/>
+                <field name="empleado_ids" />
               </page>
             </notebook>
           </sheet>
         </form>
       </field>
     </record>
+
 
     <!--=======================================-->
     <!--VISTA EMPLEADOS-->
@@ -42,9 +53,9 @@
       <field name="arch" type="xml">
         <list string="Empleados">
           <!--COLUMNAS-->
-          <field name="dniEmpleado"/>
-          <field name="nombreEmpleado"/>
-          <field name="departamento_id"/>
+          <field name="dniEmpleado" />
+          <field name="nombreEmpleado" />
+          <field name="departamento_id" />
         </list>
       </field>
     </record>
@@ -58,26 +69,66 @@
           <sheet>
             <group>
               <!--CAMPOS PARA CREAR UN EMPLEADO-->
-              <field name="dniEmpleado"/>
-              <field name="nombreEmpleado"/>
-              <field name="fechaNacimiento"/>
-              <field name="direccion"/>
-              <field name="departamento_id"/>
+              <field name="dniEmpleado" />
+              <field name="nombreEmpleado" />
+              <field name="fechaNacimiento" />
+              <field name="direccion" />
+              <field name="departamento_id" />
             </group>
-            <!--
+
             <notebook>
-              <page string="Empleados">
-                <field name="empleado_ids"/>
+              <page string="Proyectos">
+                <field name="proyecto_ids" />
               </page>
             </notebook>
-            -->
+
           </sheet>
         </form>
       </field>
     </record>
 
 
-    
+    <!--=======================================-->
+    <!--VISTA PROYECTOS-->
+    <!--=======================================-->
+    <record id="view_proyecto_list" model="ir.ui.view">
+      <field name="name">erciprojects.proyecto.list</field>
+      <field name="model">erciprojects.proyecto</field>
+      <field name="arch" type="xml">
+        <list string="Proyectos">
+          <!--COLUMNAS-->
+          <field name="nombreProyecto" />
+          <field name="tipoProyecto" />
+        </list>
+      </field>
+    </record>
+
+    <!--FORMULARIO DE ALTA PARA PROYECTOS-->
+    <record id="view_proyecto_form" model="ir.ui.view">
+      <field name="name">erciprojects.proyecto.form</field>
+      <field name="model">erciprojects.proyecto</field>
+      <field name="arch" type="xml">
+        <form string="Proyecto">
+          <sheet>
+            <group>
+              <!--CAMPOS PARA CREAR UN PROYECTO-->
+              <field name="nombreProyecto" />
+              <field name="tipoProyecto" />
+              <field name="fechaInicio" />
+              <field name="fechaFin" />
+              <field name="descripcionProyecto" />
+            </group>
+            <notebook>
+              <page string="Empleados">
+                <field name="empleado_ids" />
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+
     <!--=======================================-->
     <!--ACCIONES Y MENÚS-->
     <!--=======================================-->
@@ -102,17 +153,18 @@
     </record>
 
     <!--Menú principal-->
-    <menuitem id="menu_erciprojects_root" name="Proyectos"/>
+    <menuitem id="menu_erciprojects_root" name="Proyectos"
+      web_icon="erciprojects,static/description/icon.png" />
 
     <!--Submenús-->
     <menuitem id="menu_erciprojects_departamentos" name="Departamentos"
-              parent="menu_erciprojects_root" action="action_departamento"/>
-    
+      parent="menu_erciprojects_root" action="action_departamento" />
+
     <menuitem id="menu_erciprojects_empleados" name="Empleados"
-              parent="menu_erciprojects_root" action="action_empleado"/>
-    
+      parent="menu_erciprojects_root" action="action_empleado" />
+
     <menuitem id="menu_erciprojects_proyectos" name="Proyectos"
-              parent="menu_erciprojects_root" action="action_proyecto"/>
+      parent="menu_erciprojects_root" action="action_proyecto" />
 
   </data>
 </odoo>
